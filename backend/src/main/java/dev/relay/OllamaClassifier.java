@@ -51,7 +51,7 @@ class OllamaClassifier implements SkillClassifier {
     public Set<String> classify(String title) {
         var request = Map.of(
             "model", model, "stream", false, "format", SCHEMA,
-            "options", Map.of("temperature", 0, "num_predict", 32),
+            "options", Map.of("temperature", 0, "num_predict", 32, "num_thread", 2),
             "messages", List.of(Map.of("role", "system", "content", SYSTEM),
                                 Map.of("role", "user", "content", title)));
         try {
