@@ -1,0 +1,75 @@
+# Open in IntelliJ HTTP Client. Run each request in order.
+@base = http://localhost:8080/api
+
+### Developer directory
+GET {{base}}/developers
+
+### Skills
+GET {{base}}/skills
+
+### Complete list, including all subtasks
+GET {{base}}/tasks
+
+### Create a tree with explicit skills. Capture its generated IDs.
+POST {{base}}/tasks
+Content-Type: application/json
+
+{
+  "title": "Edit a user profile",
+  "skillIds": [1, 2],
+  "subtasks": [
+    {"title": "Persist user details", "skillIds": [2]}
+  ]
+}
+
+> {%
+  client.test("Tree created", function() {
+    client.assert(response.status === 201 && response.body.length === 2);
+  });
+  client.global.set("root", String(response.body[0].id));
+  client.global.set("child", String(response.body[1].id));
+%}
+
+### Expected 409. Alice lacks Backend.
+PUT {{base}}/tasks/{{root}}/assignee
+Content-Type: application/json
+
+{"assigneeId": 1, "version": 0}
+
+### Carol has both skills.
+PUT {{base}}/tasks/{{root}}/assignee
+Content-Type: application/json
+
+{"assigneeId": 3, "version": 0}
+
+### Expected 409. The child is still open.
+PUT {{base}}/tasks/{{root}}/status
+Content-Type: application/json
+
+{"status": "DONE", "version": 1}
+
+### Complete the child.
+PUT {{base}}/tasks/{{child}}/status
+Content-Type: application/json
+
+{"status": "DONE", "version": 0}
+
+### Now the root can be completed.
+PUT {{base}}/tasks/{{root}}/status
+Content-Type: application/json
+
+{"status": "DONE", "version": 1}
+
+### Read the latest version.
+GET {{base}}/tasks/{{root}}
+
+### Optional model call. Run against the full stack.
+POST {{base}}/tasks
+Content-Type: application/json
+
+{
+  "title": "Make the homepage responsive on desktop and mobile",
+  "subtasks": [
+    {"title": "Adapt the navigation to narrow screens"}
+  ]
+}
