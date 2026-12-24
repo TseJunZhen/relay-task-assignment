@@ -1,0 +1,12 @@
+spring:
+  datasource:
+    url: ${TEST_DB_URL:jdbc:h2:mem:relay;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE}
+    username: ${TEST_DB_USER:sa}
+    password: ${TEST_DB_PASSWORD:}
+  main:
+    banner-mode: off
+relay:
+  samples: false
+logging:
+  level:
+    root: WARN
