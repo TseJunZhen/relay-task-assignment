@@ -68,4 +68,18 @@
       </plugin>
     </plugins>
   </build>
+  <profiles>
+    <profile>
+      <id>with-ui</id>
+      <build>
+        <resources>
+          <resource><directory>src/main/resources</directory></resource>
+          <resource>
+            <directory>${project.basedir}/../frontend/dist</directory>
+            <targetPath>static</targetPath>
+          </resource>
+        </resources>
+      </build>
+    </profile>
+  </profiles>
 </project>

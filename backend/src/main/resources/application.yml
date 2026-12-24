@@ -25,7 +25,7 @@ relay:
   llm:
     url: ${OLLAMA_URL:http://127.0.0.1:11434}
     model: ${OLLAMA_MODEL:qwen2.5:1.5b}
-    timeout: ${OLLAMA_TIMEOUT:90s}
+    timeout: ${OLLAMA_TIMEOUT:120s}
 
 server:
   error:
