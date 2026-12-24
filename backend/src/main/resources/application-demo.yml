@@ -1,0 +1,10 @@
+# Local, single-user preview. Production-like Compose uses PostgreSQL.
+spring:
+  datasource:
+    url: jdbc:h2:file:./data/relay;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE
+    username: sa
+    password: ''
+server:
+  address: 127.0.0.1
+relay:
+  samples: ${SAMPLE_DATA:true}
